@@ -5,7 +5,8 @@ Usage :
     python fetch_data.py NVDA AMD --start 2015-01-01 [--end 2025-12-31] [--interval 1wk] [--outdir data]
 
 Tickers : format Yahoo Finance (NVDA, AMD, ^GSPC, ^FCHI, BTC-USD, GC=F, MC.PA ...).
-Sources : Yahoo Finance (API chart, cours ajustés) ; préfixe « fred: » pour une série FRED (fred:NASDAQ100).
+Sources : Yahoo Finance (cours ajustés), repli sur Tiingo (clé requise, actions US) ;
+préfixes « fred: » (série FRED, ex. fred:NASDAQ100) et « tiingo: » (forcer Tiingo).
 Affiche un résumé JSON par ticker (nom, devise, source, premier/dernier point).
 """
 import argparse, csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
@@ -57,6 +58,24 @@ def fred(sym, start, end, interval):
     return rows, {"name": sid, "currency": None, "source": "FRED, Federal Reserve Bank of St. Louis"}
 
 
+def tiingo(sym, start, end, interval):
+    """Tiingo (cours ajustés). Clé : secret réseau pour api.tiingo.com (en-tête
+    « Authorization: Token <clé> ») ou variable d'environnement TIINGO_API_KEY."""
+    sym = sym.split(":", 1)[-1]
+    freq = {"1d": "daily", "1wk": "weekly", "1mo": "monthly"}[interval]
+    url = (f"https://api.tiingo.com/tiingo/daily/{urllib.parse.quote(sym.lower())}/prices"
+           f"?startDate={start}&endDate={end}&resampleFreq={freq}&format=json")
+    key = os.environ.get("TIINGO_API_KEY")
+    hdr = {"Content-Type": "application/json"}
+    if key:
+        hdr["Authorization"] = f"Token {key}"
+    data = json.loads(get(url, timeout=40, headers=hdr))
+    if isinstance(data, dict):  # message d'erreur Tiingo
+        raise RuntimeError(f"Tiingo: {data.get('detail') or data}")
+    rows = [(d["date"][:10], d.get("adjClose") or d["close"]) for d in data]
+    return rows, {"name": sym.upper(), "currency": "USD", "source": "Tiingo (cours ajustés)"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tickers", nargs="+")
@@ -69,7 +88,9 @@ def main():
     failed = False
     for sym in a.tickers:
         errors = []
-        for fn in ((fred,) if sym.lower().startswith("fred:") else (yahoo,)):
+        low = sym.lower()
+        fns = (fred,) if low.startswith("fred:") else (tiingo,) if low.startswith("tiingo:") else (yahoo, tiingo)
+        for fn in fns:
             try:
                 rows, meta = fn(sym, a.start, a.end, a.interval)
                 if len(rows) < 5:
@@ -81,7 +102,7 @@ def main():
             failed = True
             print(json.dumps({"ticker": sym, "ok": False, "errors": errors}, ensure_ascii=False))
             continue
-        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in sym)
+        safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in sym.split("tiingo:")[-1])
         path = os.path.join(a.outdir, f"{safe}.csv")
         with open(path, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
