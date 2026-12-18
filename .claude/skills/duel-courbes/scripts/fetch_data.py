@@ -5,7 +5,7 @@ Usage :
     python fetch_data.py NVDA AMD --start 2015-01-01 [--end 2025-12-31] [--interval 1wk] [--outdir data]
 
 Tickers : format Yahoo Finance (NVDA, AMD, ^GSPC, ^FCHI, BTC-USD, GC=F, MC.PA ...).
-Source : Yahoo Finance (API chart, cours ajustés des splits et dividendes).
+Sources : Yahoo Finance (API chart, cours ajustés) ; préfixe « fred: » pour une série FRED (fred:NASDAQ100).
 Affiche un résumé JSON par ticker (nom, devise, source, premier/dernier point).
 """
 import argparse, csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
@@ -18,8 +18,8 @@ def ts(day):
     return int(dt.datetime.fromisoformat(day).replace(tzinfo=dt.timezone.utc).timestamp())
 
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+def get(url, timeout=25, headers=UA):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
         return r.read()
 
 
@@ -45,6 +45,18 @@ def yahoo(sym, start, end, interval):
     raise RuntimeError(f"Yahoo: {err}")
 
 
+def fred(sym, start, end, interval):
+    """Séries FRED (Fed de St. Louis), ex. fred:NASDAQ100, fred:SP500 (10 dernières années seulement)."""
+    sid = sym.split(":", 1)[1]
+    txt = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={urllib.parse.quote(sid)}", timeout=90, headers={}).decode()  # User-Agent Python par défaut
+    rows = []
+    for line in txt.splitlines()[1:]:
+        d, _, v = line.partition(",")
+        if start <= d <= end and v not in ("", "."):
+            rows.append((d, float(v)))
+    return rows, {"name": sid, "currency": None, "source": "FRED, Federal Reserve Bank of St. Louis"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tickers", nargs="+")
@@ -57,7 +69,7 @@ def main():
     failed = False
     for sym in a.tickers:
         errors = []
-        for fn in (yahoo,):
+        for fn in ((fred,) if sym.lower().startswith("fred:") else (yahoo,)):
             try:
                 rows, meta = fn(sym, a.start, a.end, a.interval)
                 if len(rows) < 5:

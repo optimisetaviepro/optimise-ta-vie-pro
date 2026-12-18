@@ -6,7 +6,7 @@ description: Crée des vidéos verticales animées (Reels, TikTok, Shorts 1080×
 # Duel de courbes : vidéo verticale
 
 Moteur : `scripts/render.py` (matplotlib + ffmpeg). Données boursières : `scripts/fetch_data.py` (Yahoo Finance).
-Exemples de config : `examples/maths.json` et `examples/nvidia-amd.json`.
+Exemples de config : `examples/maths.json`, `examples/nvidia-amd.json` et `examples/nasdaq-sp500.json` (données FRED).
 
 Prérequis (une fois) : `python3`, `ffmpeg`, puis `pip install matplotlib numpy scipy`.
 
@@ -35,6 +35,7 @@ Prérequis (une fois) : `python3`, `ffmpeg`, puis `pip install matplotlib numpy 
 ## Données
 
 - **Ne jamais inventer de valeurs.** Les cours viennent de `fetch_data.py` (Yahoo Finance). Si le réseau bloque ce site, demande à l'utilisateur d'autoriser `query1.finance.yahoo.com` et `query2.finance.yahoo.com`. Si Yahoo répond 429 (trop de requêtes, fréquent depuis un serveur cloud), demande à l'utilisateur un CSV exporté depuis Yahoo Finance, Boursorama ou Investing.com : `fetch_data.py` ne sert alors à rien.
+- **FRED (Fed de St. Louis), source de secours fiable pour les indices** : `python3 scripts/fetch_data.py fred:NASDAQ100 fred:SP500 --start 2016-12-19 --outdir data` (hôte `fred.stlouisfed.org`). Séries utiles : `NASDAQ100` (depuis 1986), `NASDAQCOM` (Nasdaq Composite, depuis 1971), `SP500` (**10 dernières années seulement**, licence), `DJIA` (10 ans), `CBBTCUSD` (Bitcoin). Ce sont des indices hors dividendes : précise-le dans `source`.
 - **CSV fait main** (chiffre d'affaires annuel, etc.) : colonnes `date,value`, avec une date `AAAA-MM-JJ` ou une année (`2019`). Le séparateur peut être `,` ou `;`. Utilise uniquement des chiffres vérifiables et indique la source dans `source`.
 - **Plusieurs colonnes** : `"column": "nom_colonne"` dans la série.
 - **Tickers Yahoo usuels** :

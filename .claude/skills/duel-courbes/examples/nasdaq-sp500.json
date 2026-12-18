@@ -1,0 +1,17 @@
+{
+  "title": "NASDAQ 100 vs S&P 500",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@toncompte",
+  "source": "Source : FRED (Fed de St. Louis), indices hors dividendes, déc. 2016 à déc. 2026",
+  "series": [
+    {"label": "NASDAQ 100", "csv": "data/fred_NASDAQ100.csv", "color": "#00C2FF"},
+    {"label": "S&P 500",    "csv": "data/fred_SP500.csv",     "color": "#ffc83d"}
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "nasdaq-vs-sp500.mp4"
+}

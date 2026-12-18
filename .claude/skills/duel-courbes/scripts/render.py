@@ -251,6 +251,11 @@ def render(cfg, base, preview=False):
                          fontsize=min(42, 42 * 30 / max(30, max(plain_len(l) for l in verdict.split("\n")))) * k,
                          linespacing=1.3, alpha=0)
 
+    date_txt = None
+    if show_date:
+        date_txt = fig.text(0.5, 0.205, "", ha="center", va="center", color="white",
+                            fontsize=50 * k, weight="bold")
+
     logy = cfg["y_scale"] == "log"
     x0, R = X[0], X[-1] - X[0]
     min_span = (0.02 if mode == "function" else 0.03) * R
@@ -353,7 +358,7 @@ def render(cfg, base, preview=False):
         # étiquettes en tête de courbe, écartées verticalement si elles se chevauchent
         pix = [(ax.transData.transform((xe, y))[1] if np.isfinite(y) else -1e9, y, i) for y, i in heads]
         pix.sort()
-        gap = (84 if show_vals else 46) * k
+        gap = (100 if show_vals else 46) * k
         placed = []
         for p, y, i in pix:
             q = p if not placed else max(p, placed[-1][0] + gap)
@@ -374,11 +379,12 @@ def render(cfg, base, preview=False):
             ax.annotate(lab, (xe, y), xytext=(16 * k, (q - p) * 0.72 + 0), textcoords="offset points",
                         color=s["color"], fontsize=(32 if mode == "function" else 27) * k,
                         weight="bold" if mode == "data" else "normal", va="center", zorder=8, linespacing=1.15, annotation_clip=False)
-        if show_date:
-            ax.text(0.04, 0.95, year_label(xe, month=R > 1.5), transform=ax.transAxes,
-                    color="white", alpha=.85, fontsize=40 * k, weight="bold", va="top")
+        va = min(1.0, max(0.0, (t - t_end_anim) / 0.6)) if vtext is not None else 0.0
         if vtext is not None:
-            vtext.set_alpha(min(1.0, max(0.0, (t - t_end_anim) / 0.6)))
+            vtext.set_alpha(va)
+        if date_txt is not None:  # compteur de date sous le graphique, remplacé par le verdict
+            date_txt.set_text(year_label(xe, month=R > 1.5))
+            date_txt.set_alpha(0.9 * (1 - va))
 
         fig.canvas.draw()
         frame = np.asarray(fig.canvas.buffer_rgba()).copy()
