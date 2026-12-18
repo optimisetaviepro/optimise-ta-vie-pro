@@ -1,0 +1,11 @@
+{
+  "title": "$x^2$ vs $1.1^x$",
+  "subtitle": "qui gagne à la fin ?",
+  "brand": "@toncompte",
+  "series": [
+    {"label": "$y = x^2$",   "expr": "x**2",   "color": "#4da3ff"},
+    {"label": "$y = 1.1^x$", "expr": "1.1**x", "color": "#ff4d5e"}
+  ],
+  "x_range": [-1.6, 200],
+  "output": "maths.mp4"
+}

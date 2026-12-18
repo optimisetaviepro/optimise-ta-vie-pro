@@ -1,0 +1,15 @@
+{
+  "title": "NVIDIA vs AMD",
+  "subtitle": "1 000 \\$ investis en 2015 : qui gagne ?",
+  "brand": "@toncompte",
+  "source": "Source : Yahoo Finance, cours ajustés (splits et dividendes)",
+  "series": [
+    {"label": "NVIDIA", "csv": "data/NVDA.csv", "color": "#76B900"},
+    {"label": "AMD",    "csv": "data/AMD.csv",  "color": "#ED1C24"}
+  ],
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2015-01-01",
+  "output": "nvidia-amd.mp4"
+}

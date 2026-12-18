@@ -14,3 +14,10 @@
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
   status = 200
+
+# Le dossier .claude/ (skills Claude Code) ne doit pas être servi par le site
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404.html"
+  status = 404
+  force = true
