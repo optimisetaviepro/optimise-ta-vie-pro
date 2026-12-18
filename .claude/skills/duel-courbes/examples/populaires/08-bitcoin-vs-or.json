@@ -1,0 +1,33 @@
+{
+  "title": "BITCOIN vs OR",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : FRED (Bitcoin, Coinbase) et Tiingo (ETF or GLD), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "fred:CBBTCUSD",
+      "GLD"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "BITCOIN",
+      "csv": "data/fred_CBBTCUSD.csv",
+      "color": "#F7931A"
+    },
+    {
+      "label": "OR",
+      "csv": "data/GLD.csv",
+      "color": "#FFF3A0"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/08-bitcoin-vs-or.mp4"
+}

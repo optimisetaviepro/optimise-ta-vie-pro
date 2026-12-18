@@ -1,0 +1,33 @@
+{
+  "title": "AMAZON vs WALMART",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : Tiingo, cours ajustés (dividendes réinvestis), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "AMZN",
+      "WMT"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "AMAZON",
+      "csv": "data/AMZN.csv",
+      "color": "#FF9900"
+    },
+    {
+      "label": "WALMART",
+      "csv": "data/WMT.csv",
+      "color": "#2E8BFF"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/05-amazon-vs-walmart.mp4"
+}

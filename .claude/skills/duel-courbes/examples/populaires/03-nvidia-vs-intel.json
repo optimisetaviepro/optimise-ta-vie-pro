@@ -1,0 +1,33 @@
+{
+  "title": "NVIDIA vs INTEL",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : Tiingo, cours ajustés (dividendes réinvestis), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "NVDA",
+      "INTC"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "NVIDIA",
+      "csv": "data/NVDA.csv",
+      "color": "#76B900"
+    },
+    {
+      "label": "INTEL",
+      "csv": "data/INTC.csv",
+      "color": "#2E8BFF"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/03-nvidia-vs-intel.mp4"
+}

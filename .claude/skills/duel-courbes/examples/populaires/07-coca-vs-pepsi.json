@@ -1,0 +1,33 @@
+{
+  "title": "COCA-COLA vs PEPSI",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : Tiingo, cours ajustés (dividendes réinvestis), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "KO",
+      "PEP"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "COCA-COLA",
+      "csv": "data/KO.csv",
+      "color": "#F40009"
+    },
+    {
+      "label": "PEPSI",
+      "csv": "data/PEP.csv",
+      "color": "#2B7DE9"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/07-coca-vs-pepsi.mp4"
+}

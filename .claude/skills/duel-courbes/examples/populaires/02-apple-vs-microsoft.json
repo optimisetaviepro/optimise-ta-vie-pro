@@ -1,0 +1,33 @@
+{
+  "title": "APPLE vs MICROSOFT",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : Tiingo, cours ajustés (dividendes réinvestis), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "AAPL",
+      "MSFT"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "APPLE",
+      "csv": "data/AAPL.csv",
+      "color": "#C9CDD2"
+    },
+    {
+      "label": "MICROSOFT",
+      "csv": "data/MSFT.csv",
+      "color": "#00A4EF"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/02-apple-vs-microsoft.mp4"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "META vs GOOGLE",
+  "subtitle": "1 000 \\$ investis il y a 10 ans : qui gagne ?",
+  "brand": "@optimise.ta.vie",
+  "source": "Source : Tiingo, cours ajustés (dividendes réinvestis), déc. 2016 à aujourd'hui",
+  "fetch": {
+    "tickers": [
+      "META",
+      "GOOGL"
+    ],
+    "start": "2016-12-19",
+    "interval": "1wk"
+  },
+  "series": [
+    {
+      "label": "META",
+      "csv": "data/META.csv",
+      "color": "#0866FF"
+    },
+    {
+      "label": "GOOGLE",
+      "csv": "data/GOOGL.csv",
+      "color": "#EA4335"
+    }
+  ],
+  "accent": "#ffffff",
+  "normalize": "invest",
+  "invest_amount": 1000,
+  "currency": "$",
+  "start": "2016-12-19",
+  "duration": 30,
+  "output": "videos/01-meta-vs-google.mp4"
+}

@@ -92,3 +92,14 @@ Expressions disponibles en mode `function` : `x`, `+ - * / **`, `sin cos tan exp
 - « Le dépassement arrive à la fin… »
 - Maths : « qui gagne à la fin ? », « attends le croisement », « l'exponentielle gagne toujours ? ».
 - Duels de maths qui marchent bien : `x**100` vs `1.01**x` (croisement très tardif), `factorial(x)` vs `2**x`, `log(x)` vs `x**0.1`, `x**3` vs `2**x`.
+
+## Série en une commande (`scripts/batch.py`)
+
+Une config peut contenir `"fetch": {"tickers": [...], "start": "AAAA-MM-JJ", "interval": "1wk"}` : `batch.py` télécharge alors les données dans `data/`, à côté de la config, puis rend la vidéo. Un échec n'arrête pas la série, et un résumé final liste les réussites et les échecs.
+
+`examples/populaires/` contient 10 duels prêts à l'emploi (Meta vs Google, Apple vs Microsoft, Nvidia vs Intel, Tesla vs Toyota, Amazon vs Walmart, Netflix vs Disney, Coca vs Pepsi, Bitcoin vs Or, Nike vs Adidas, McDonald's vs Starbucks). Copie d'abord le dossier ailleurs, pour ne pas écrire les vidéos dans le repo :
+```bash
+cp -r examples/populaires /chemin/travail && python3 scripts/batch.py /chemin/travail --preview   # contrôle
+python3 scripts/batch.py /chemin/travail                                                         # 10 MP4 dans videos/
+```
+Les actions passent par Yahoo, avec repli sur Tiingo (clé requise, voir « Données »).

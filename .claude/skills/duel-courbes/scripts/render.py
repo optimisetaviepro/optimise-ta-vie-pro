@@ -438,6 +438,7 @@ def main():
     base = os.path.dirname(os.path.abspath(a.config))
     if not os.path.isabs(cfg["output"]):
         cfg["output"] = os.path.join(base, cfg["output"])
+    os.makedirs(os.path.dirname(cfg["output"]), exist_ok=True)
     render(cfg, base, a.preview)
 
 
