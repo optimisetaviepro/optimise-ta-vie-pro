@@ -233,7 +233,7 @@ def render(cfg, base, preview=False):
     W, H, FPS, D = cfg["width"], cfg["height"], cfg["fps"], cfg["duration"]
     BG = cfg["bg"]
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100, facecolor=BG)
-    ax = fig.add_axes([0.06, 0.27, 0.90, 0.50], facecolor=BG)
+    ax = fig.add_axes([0.11, 0.27, 0.85, 0.50], facecolor=BG)
     k = W / 1080
     if cfg["title"]:
         fig.text(0.5, 0.875, cfg["title"], ha="center", color=cfg["text"],
