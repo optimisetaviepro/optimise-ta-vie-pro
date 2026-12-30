@@ -1,0 +1,12 @@
+[
+ {"id":"11-ferrari-vs-renault","hook":"Ferrari ou Renault ?","a":["FERRARI","🏎️","#FF3131","RACE"],"b":["RENAULT","🚗","#FFD21F","RNO.PA"]},
+ {"id":"12-bitcoin-vs-nvidia","hook":"Bitcoin ou Nvidia ?","a":["BITCOIN","₿","#FF9A1F","BTC-USD"],"b":["NVIDIA","⚡","#7BE000","NVDA"]},
+ {"id":"13-airbus-vs-boeing","hook":"Airbus ou Boeing ?","a":["AIRBUS","✈️","#35B6FF","AIR.PA"],"b":["BOEING","🛫","#FF7A3D","BA"]},
+ {"id":"14-lvmh-vs-hermes","hook":"LVMH ou Hermès ?","a":["LVMH","👜","#F1DDB0","MC.PA"],"b":["HERMÈS","🐎","#FF6A13","RMS.PA"]},
+ {"id":"15-nintendo-vs-sony","hook":"Nintendo ou Sony ?","a":["NINTENDO","🍄","#FF3B52","NTDOY"],"b":["SONY","🎮","#4B8DFF","SONY"]},
+ {"id":"16-spotify-vs-netflix","hook":"Spotify ou Netflix ?","a":["SPOTIFY","🎧","#1ED760","SPOT"],"b":["NETFLIX","🍿","#FF2E3B","NFLX"]},
+ {"id":"17-amd-vs-nvidia","hook":"AMD ou Nvidia ?","a":["AMD","🔥","#FF5252","AMD"],"b":["NVIDIA","⚡","#7BE000","NVDA"]},
+ {"id":"18-visa-vs-mastercard","hook":"Visa ou Mastercard ?","a":["VISA","💳","#5B8CFF","V"],"b":["MASTERCARD","🟠","#FFA11F","MA"]},
+ {"id":"19-loreal-vs-estee-lauder","hook":"L'Oréal ou Estée Lauder ?","a":["L'ORÉAL","💄","#FF6FAE","OR.PA"],"b":["ESTÉE LAUDER","💅","#6FA8FF","EL"]},
+ {"id":"20-bitcoin-vs-ethereum","hook":"Bitcoin ou Ethereum ?","a":["BITCOIN","₿","#FF9A1F","BTC-USD"],"b":["ETHEREUM","💎","#9AA2FF","ETH-USD"]}
+]

@@ -103,3 +103,12 @@ cp -r examples/populaires /chemin/travail && python3 scripts/batch.py /chemin/tr
 python3 scripts/batch.py /chemin/travail                                                         # 10 MP4 dans videos/
 ```
 Les actions passent par Yahoo, avec repli sur Tiingo (clé requise, voir « Données »).
+
+## Style « trendy » (`scripts/trendy/`), à préférer pour TikTok
+
+Vidéo de 22 s avec cartes VS, compteurs, couronne du leader, alertes « X passe devant », écran de victoire et bande-son synthétisée (libre de droits). Tout est converti en euros et tient hors des zones masquées par TikTok.
+
+1. Duels : `duels.json` (`a` et `b` = nom, emoji, couleur, ticker Yahoo). Les tickers `.PA` sont lus en euros, les autres en dollars.
+2. Données : un CSV `date,value` hebdomadaire par ticker, plus `EURUSD=X.csv`. Si `fetch_data.py` reçoit un 429 de Yahoo, un `curl -A "Mozilla/5.0"` espacé d'une seconde par ticker passait le 30/12/2026.
+3. `python3 prep.py <csv> <jobs>` puis, avec `FONT_DIR` = dossier `files` du paquet npm `@fontsource/bricolage-grotesque` :
+   `node render.js jobs/X.json X --stills 0,8,17.6,20.5` (contrôle), puis `node render.js jobs/X.json X.mp4` (environ 1 min).
